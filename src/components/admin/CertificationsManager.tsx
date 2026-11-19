@@ -12,6 +12,7 @@ const emptyCertification: CertificationBadgeInput = {
   description: "",
   credentialUrl: "",
   image: "",
+  documentUrl: "",
 };
 
 export default function CertificationsManager() {
@@ -37,13 +38,16 @@ export default function CertificationsManager() {
   const handleImageFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setError("Choisis un fichier image.");
+    const isImage = file.type.startsWith("image/");
+    const isPdf = file.type === "application/pdf";
+    if (!isImage && !isPdf) {
+      setError("Choisis un fichier image ou PDF.");
       event.target.value = "";
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setError("L’image doit faire 5 Mo maximum.");
+    const maxSize = isImage ? 5 : 15;
+    if (file.size > maxSize * 1024 * 1024) {
+      setError(`Le fichier doit faire ${maxSize} Mo maximum.`);
       event.target.value = "";
       return;
     }
@@ -61,7 +65,9 @@ export default function CertificationsManager() {
       const { data: publicUrl } = supabase.storage
         .from("portfolio-media")
         .getPublicUrl(data.path);
-      setForm((current) => ({ ...current, image: publicUrl.publicUrl }));
+      setForm((current) => isPdf
+        ? { ...current, image: "", documentUrl: publicUrl.publicUrl }
+        : { ...current, image: publicUrl.publicUrl, documentUrl: "" });
     } catch (uploadError) {
       setError(
         `Échec de l’envoi de l’image : ${uploadError instanceof Error ? uploadError.message : "Erreur réseau"}`,
@@ -82,6 +88,7 @@ export default function CertificationsManager() {
       description: form.description.trim(),
       credentialUrl: form.credentialUrl.trim(),
       image: form.image?.trim() ?? "",
+      documentUrl: form.documentUrl?.trim() ?? "",
     };
     if (!certification.title) return;
 
@@ -110,6 +117,7 @@ export default function CertificationsManager() {
       description: certification.description,
       credentialUrl: certification.credentialUrl,
       image: certification.image ?? "",
+      documentUrl: certification.documentUrl ?? "",
     });
     setEditingId(certification.id);
   };
@@ -318,12 +326,12 @@ export default function CertificationsManager() {
 
             <div>
               <label htmlFor="certification-image" className="field-label">
-                IMAGE (5 MO MAXIMUM)
+                IMAGE (5 MO) OU PDF (15 MO MAXIMUM)
               </label>
               <input
                 id="certification-image"
                 type="file"
-                accept="image/*"
+                accept="image/*,application/pdf,.pdf"
                 onChange={handleImageFile}
                 className="field-input"
               />
@@ -333,7 +341,13 @@ export default function CertificationsManager() {
                   <button type="button" onClick={() => setForm((current) => ({ ...current, image: "" }))} className="text-xs text-white/50 hover:text-white">RETIRER L’IMAGE</button>
                 </div>
               )}
-              <p className="mt-2 text-xs text-white/40">L’image sera envoyée dans Supabase Storage. Le bucket « portfolio-media » doit être configuré.</p>
+              {form.documentUrl && (
+                <div className="mt-3 flex items-center gap-3">
+                  <a href={form.documentUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-acid underline">Voir le PDF importé</a>
+                  <button type="button" onClick={() => setForm((current) => ({ ...current, documentUrl: "" }))} className="text-xs text-white/50 hover:text-white">RETIRER LE PDF</button>
+                </div>
+              )}
+              <p className="mt-2 text-xs text-white/40">Le fichier sera envoyé dans Supabase Storage. Le bucket « portfolio-media » doit être configuré.</p>
             </div>
 
             <div>

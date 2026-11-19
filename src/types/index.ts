@@ -47,6 +47,7 @@ export type CertificationBadge = {
   description: string;
   credentialUrl: string;
   image?: string;
+  documentUrl?: string;
 };
 
 export type CertificationBadgeInput = Omit<CertificationBadge, "id">;

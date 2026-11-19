@@ -83,6 +83,17 @@ export default function CertificationsSection() {
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}
+                {certification.documentUrl && (
+                  <a
+                    href={certification.documentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-acid/40 pb-1 text-xs font-bold tracking-[0.14em] text-acid transition hover:border-acid hover:text-white"
+                  >
+                    OUVRIR LE PDF
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </article>
             ))}
           </div>
