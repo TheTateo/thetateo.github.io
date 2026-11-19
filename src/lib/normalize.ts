@@ -162,6 +162,7 @@ export function normalizeCertifications(
       date: asString(item.date).trim(),
       description: asString(item.description).trim(),
       credentialUrl: normalizeHttpUrl(item.credentialUrl),
+      image: normalizeHttpUrl(item.image),
     }))
     .filter((certification) => certification.title !== "");
 }

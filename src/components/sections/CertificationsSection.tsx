@@ -53,6 +53,12 @@ export default function CertificationsSection() {
                   )}
                 </div>
 
+                {certification.image && (
+                  <div className="mb-6 flex h-36 items-center justify-center overflow-hidden border border-white/10 bg-black/20 p-4">
+                    <img src={certification.image} alt={certification.title} loading="lazy" className="h-full w-full object-contain" />
+                  </div>
+                )}
+
                 <h3 className="font-display text-2xl font-semibold uppercase leading-tight tracking-wide">
                   {certification.title}
                 </h3>

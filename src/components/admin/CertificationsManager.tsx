@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useCertifications } from "../../context/CertificationsContext";
 import { formatIndex } from "../../lib/utils";
+import { supabase } from "../../lib/supabase";
 import type { CertificationBadge, CertificationBadgeInput } from "../../types";
 
 const emptyCertification: CertificationBadgeInput = {
@@ -10,6 +11,7 @@ const emptyCertification: CertificationBadgeInput = {
   date: "",
   description: "",
   credentialUrl: "",
+  image: "",
 };
 
 export default function CertificationsManager() {
@@ -23,13 +25,54 @@ export default function CertificationsManager() {
   const [form, setForm] =
     useState<CertificationBadgeInput>(emptyCertification);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const resetForm = () => {
     setForm(emptyCertification);
     setEditingId(null);
+    setError("");
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleImageFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Choisis un fichier image.");
+      event.target.value = "";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("L’image doit faire 5 Mo maximum.");
+      event.target.value = "";
+      return;
+    }
+
+    setSaving(true);
+    setError("");
+    const extension = file.name.split(".").pop()?.toLowerCase() || "img";
+    const path = `certifications/${crypto.randomUUID()}.${extension}`;
+    try {
+      const { data, error: uploadError } = await supabase.storage
+        .from("portfolio-media")
+        .upload(path, file, { cacheControl: "31536000", upsert: false });
+      if (uploadError) throw uploadError;
+
+      const { data: publicUrl } = supabase.storage
+        .from("portfolio-media")
+        .getPublicUrl(data.path);
+      setForm((current) => ({ ...current, image: publicUrl.publicUrl }));
+    } catch (uploadError) {
+      setError(
+        `Échec de l’envoi de l’image : ${uploadError instanceof Error ? uploadError.message : "Erreur réseau"}`,
+      );
+    } finally {
+      setSaving(false);
+      event.target.value = "";
+    }
+  };
+
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const certification = {
       ...form,
@@ -38,15 +81,24 @@ export default function CertificationsManager() {
       date: form.date.trim(),
       description: form.description.trim(),
       credentialUrl: form.credentialUrl.trim(),
+      image: form.image?.trim() ?? "",
     };
     if (!certification.title) return;
 
-    if (editingId) {
-      updateCertification(editingId, certification);
-    } else {
-      addCertification(certification);
+    setSaving(true);
+    setError("");
+    try {
+      if (editingId) {
+        updateCertification(editingId, certification);
+      } else {
+        addCertification(certification);
+      }
+      resetForm();
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Impossible d’enregistrer.");
+    } finally {
+      setSaving(false);
     }
-    resetForm();
   };
 
   const startEdit = (certification: CertificationBadge) => {
@@ -57,6 +109,7 @@ export default function CertificationsManager() {
       date: certification.date,
       description: certification.description,
       credentialUrl: certification.credentialUrl,
+      image: certification.image ?? "",
     });
     setEditingId(certification.id);
   };
@@ -264,6 +317,26 @@ export default function CertificationsManager() {
             </div>
 
             <div>
+              <label htmlFor="certification-image" className="field-label">
+                IMAGE (5 MO MAXIMUM)
+              </label>
+              <input
+                id="certification-image"
+                type="file"
+                accept="image/*"
+                onChange={handleImageFile}
+                className="field-input"
+              />
+              {form.image && (
+                <div className="mt-3 flex items-center gap-3">
+                  <img src={form.image} alt="Aperçu de la certification" className="h-16 w-16 object-contain" />
+                  <button type="button" onClick={() => setForm((current) => ({ ...current, image: "" }))} className="text-xs text-white/50 hover:text-white">RETIRER L’IMAGE</button>
+                </div>
+              )}
+              <p className="mt-2 text-xs text-white/40">L’image sera envoyée dans Supabase Storage. Le bucket « portfolio-media » doit être configuré.</p>
+            </div>
+
+            <div>
               <label htmlFor="certification-url" className="field-label">
                 LIEN DE VÉRIFICATION
               </label>
@@ -282,9 +355,11 @@ export default function CertificationsManager() {
               />
             </div>
 
+            {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+
             <div className="flex gap-3">
-              <button type="submit" className="cut-button flex-1 px-5 py-4">
-                {editingId ? "ENREGISTRER" : "+ AJOUTER"}
+              <button type="submit" disabled={saving} className="cut-button flex-1 px-5 py-4 disabled:opacity-50">
+                {saving ? "ENREGISTREMENT…" : editingId ? "ENREGISTRER" : "+ AJOUTER"}
               </button>
               {editingId && (
                 <button
