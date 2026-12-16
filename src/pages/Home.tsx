@@ -39,7 +39,7 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 grid w-full grid-cols-1 items-end gap-10 px-5 pb-14 md:px-10 lg:pb-20 2xl:px-[clamp(4rem,7vw,9rem)]">
-          <div>
+          <div className="hero-copy">
             <div className="reveal flex items-center gap-3 text-[10px] font-bold tracking-[0.32em] text-acid">
               <span className="h-px w-9 bg-current" />
               SIGNAL ÉTABLI — {siteConfig.city}

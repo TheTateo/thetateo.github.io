@@ -2127,3 +2127,28 @@ button {
     transform: translateY(-2px);
   }
 }
+
+/* ---- Parallaxe souris du hero ---- */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  /* Trois profondeurs : décor, bloc de texte, carte HUD */
+  .hero-visual {
+    transform: translate3d(calc(var(--px) * 1.4), calc(var(--py) * 1.4), 0) scale(1.08);
+  }
+
+  .hero-copy {
+    transform: translate3d(calc(var(--px) * -.7), calc(var(--py) * -.7), 0);
+    will-change: transform;
+  }
+
+  .hero-grid .hero-status-card {
+    transform: translate3d(calc(var(--px) * -.35), calc(var(--py) * -.35), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual,
+  .hero-copy,
+  .hero-grid .hero-status-card {
+    transform: none !important;
+  }
+}
