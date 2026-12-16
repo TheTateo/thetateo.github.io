@@ -1,4 +1,5 @@
 import { useCertifications } from "../../context/CertificationsContext";
+import SectionIndex from "../SectionIndex";
 
 export default function CertificationsSection() {
   const { certifications } = useCertifications();
@@ -19,7 +20,7 @@ export default function CertificationsSection() {
       </div>
 
       <div className="relative z-10">
-        <div className="section-index">DISTINCTIONS / CERTIFICATIONS</div>
+        <SectionIndex label="DISTINCTIONS / CERTIFICATIONS" />
 
         <header className="mt-10 max-w-3xl">
           <p className="eyebrow">APPRENDRE, PROGRESSER, VALIDER</p>

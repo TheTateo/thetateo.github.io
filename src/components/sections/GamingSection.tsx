@@ -1,3 +1,5 @@
+import SectionIndex from "../SectionIndex";
+
 export default function GamingSection() {
   return (
     <section
@@ -5,7 +7,7 @@ export default function GamingSection() {
       data-scroll-reveal
       className="relative w-full overflow-hidden scroll-mt-24 px-5 pb-28 pt-4 md:scroll-mt-28 md:px-10 md:pb-36 md:pt-8 2xl:px-[clamp(4rem,7vw,9rem)]"
     >
-      <div className="section-index">LOISIRS / JEU VIDÉO</div>
+      <SectionIndex label="LOISIRS / JEU VIDÉO" />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[.78fr_1.22fr] lg:gap-24">
         <div>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import SectionIndex from "../SectionIndex";
 import { Arrow } from "../Icons";
 import { siteConfig } from "../../data/site";
 import LevelMeter from "../LevelMeter";
@@ -16,7 +17,7 @@ export default function ProfileSection() {
         aria-hidden="true"
       />
 
-      <div className="section-index">01 / IDENTITÉ</div>
+      <SectionIndex label="01 / IDENTITÉ" />
 
       <div className="mt-12 grid gap-16 lg:grid-cols-[.78fr_1.22fr] lg:gap-24">
         <div className="relative">
