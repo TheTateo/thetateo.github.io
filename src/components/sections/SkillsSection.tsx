@@ -1,5 +1,6 @@
 import { Mark } from "../Icons";
 import CountUp from "../CountUp";
+import BackLink from "../BackLink";
 import { useSkills } from "../../context/SkillsContext";
 import { formatIndex } from "../../lib/utils";
 import { useState } from "react";
@@ -27,6 +28,8 @@ export default function SkillsSection() {
       data-scroll-reveal
       className="relative isolate w-full overflow-hidden px-5 pb-28 pt-36 md:px-10 md:pb-40 md:pt-48 2xl:px-[clamp(4rem,7vw,9rem)]"
     >
+      <BackLink to="/#competences" label="RETOUR À L'ACCUEIL" />
+
       <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-28">
         <div>
           <p className="eyebrow">MON ARSENAL DE</p>

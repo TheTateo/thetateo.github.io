@@ -2197,3 +2197,38 @@ button {
     transform: none !important;
   }
 }
+
+/* ---- Retour vers une section de l'accueil ---- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 34px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: rgba(242, 240, 233, .68);
+  transition: color .25s ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--acid);
+}
+
+.back-link-arrow {
+  width: 8px;
+  height: 8px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* Les sections ancrées s'arrêtent sous le header fixe */
+#profil,
+#jeux,
+#projets,
+#competences,
+#certifications {
+  scroll-margin-top: 88px;
+}

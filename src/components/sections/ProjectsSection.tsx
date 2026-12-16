@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Arrow } from "../Icons";
 import ProjectsShowcase from "../ProjectsShowcase";
 import CountUp from "../CountUp";
+import BackLink from "../BackLink";
 import { useProjects } from "../../context/ProjectsContext";
 
 const FEATURED_COUNT = 3;
@@ -32,6 +33,7 @@ export default function ProjectsSection({ featuredOnly = false }: ProjectsSectio
       </div>
 
       <div className="relative z-10 w-full px-5 md:px-10 2xl:px-[clamp(4rem,7vw,9rem)]">
+        <BackLink to="/#projets" label="RETOUR À L'ACCUEIL" />
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">
