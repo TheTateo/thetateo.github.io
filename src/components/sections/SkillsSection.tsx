@@ -1,4 +1,5 @@
 import { Mark } from "../Icons";
+import CountUp from "../CountUp";
 import { useSkills } from "../../context/SkillsContext";
 import { formatIndex } from "../../lib/utils";
 import { useState } from "react";
@@ -110,7 +111,7 @@ export default function SkillsSection() {
                       {category}
                     </h3>
                     <span className="text-[10px] tracking-[0.15em] text-white/30">
-                      {formatIndex(categorySkills.length)} COMPÉTENCE
+                      <CountUp to={categorySkills.length} pad={2} /> COMPÉTENCE
                       {categorySkills.length > 1 ? "S" : ""}
                     </span>
                   </div>

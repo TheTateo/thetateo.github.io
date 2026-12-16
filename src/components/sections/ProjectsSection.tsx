@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Arrow } from "../Icons";
 import ProjectsShowcase from "../ProjectsShowcase";
+import CountUp from "../CountUp";
 import { useProjects } from "../../context/ProjectsContext";
 
 const FEATURED_COUNT = 3;
@@ -36,7 +37,12 @@ export default function ProjectsSection({ featuredOnly = false }: ProjectsSectio
             <p className="eyebrow">
               {featuredOnly
                 ? "ARCHIVES SÉLECTIONNÉES"
-                : `${projects.length} PROJET${projects.length > 1 ? "S" : ""}`}
+                : (
+                    <>
+                      <CountUp to={projects.length} /> PROJET
+                      {projects.length > 1 ? "S" : ""}
+                    </>
+                  )}
             </p>
             <h2 className="section-title mt-4">PROJETS.</h2>
           </div>
