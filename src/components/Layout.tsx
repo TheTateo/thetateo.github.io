@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useMouseGlow } from "../hooks/useMouseGlow";
 import Footer from "./Footer";
 import Header from "./Header";
+import PageTransmat from "./PageTransmat";
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -18,7 +19,8 @@ export default function Layout() {
     <div className="overflow-hidden bg-ink text-[#f2f0e9]">
       <div className="cursor-glow" aria-hidden="true" />
       <Header />
-      <main>
+      <PageTransmat />
+      <main key={pathname} className="page-transmat">
         <Outlet />
       </main>
       <Footer />

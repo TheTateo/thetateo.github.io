@@ -1854,3 +1854,52 @@ button {
   color: #f3eff5;
   background: #111016;
 }
+
+/* ---- Transmat : arrivée sur une nouvelle page ---- */
+@keyframes transmat-flash {
+  0% { opacity: .5; }
+  100% { opacity: 0; }
+}
+
+@keyframes transmat-sweep {
+  0% { transform: scaleX(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes page-transmat-in {
+  from { opacity: 0; transform: translateY(10px) scale(1.008); }
+  to { opacity: 1; transform: none; }
+}
+
+.transmat-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    color-mix(in srgb, var(--acid) 44%, transparent),
+    transparent 62%
+  );
+  animation: transmat-flash 460ms cubic-bezier(.15, .8, .25, 1) both;
+}
+
+.transmat-overlay::before,
+.transmat-overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--acid), #fff, var(--acid), transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--acid) 70%, transparent);
+  animation: transmat-sweep 460ms cubic-bezier(.15, .8, .25, 1) both;
+}
+
+.transmat-overlay::before { top: 50%; }
+.transmat-overlay::after { top: calc(50% + 7px); opacity: .45; animation-delay: 45ms; }
+
+.page-transmat {
+  animation: page-transmat-in 420ms cubic-bezier(.2, .7, .2, 1) both;
+}
