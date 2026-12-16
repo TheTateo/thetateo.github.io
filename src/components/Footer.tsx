@@ -123,14 +123,6 @@ export default function Footer() {
               ))}
             </div>
 
-            <button
-              type="button"
-              className="spectre-toggle"
-              onClick={() => window.dispatchEvent(new Event("spectre:toggle"))}
-            >
-              MODE SPECTRE
-            </button>
-
             <span className="footer-location">FRANCE</span>
           </div>
         </div>

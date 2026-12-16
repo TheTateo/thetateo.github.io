@@ -62,6 +62,8 @@ button {
 }
 
 .cut-button {
+  position: relative;
+  overflow: hidden;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .2em;
@@ -69,6 +71,22 @@ button {
   background: var(--acid);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   transition: filter .3s, transform .3s;
+}
+
+/* reflet qui balaie le bouton au survol */
+.cut-button::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 34%, rgba(255, 255, 255, .55) 50%, transparent 66%);
+  transform: translateX(-130%);
+  transition: transform .55s cubic-bezier(.4, 0, .2, 1);
+  content: "";
+  pointer-events: none;
+}
+
+.cut-button:hover:not(:disabled)::after,
+.cut-button:focus-visible::after {
+  transform: translateX(130%);
 }
 
 .cut-button:hover:not(:disabled) {
@@ -81,13 +99,58 @@ button {
   cursor: not-allowed;
 }
 
+/* --- Liens de navigation : soulignement qui se déploie + léger décollement --- */
 .nav-link {
-  transition: color .25s;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 5px;
+  transition: color .25s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.nav-link::before,
+.nav-link::after {
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  content: "";
+}
+
+/* trait de repère au repos, très discret */
+.nav-link::before {
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, .12);
+  transition: opacity .3s ease;
+}
+
+/* trait acide qui se déploie de gauche à droite */
+.nav-link::after {
+  left: 0;
+  width: 100%;
+  background: var(--acid);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--acid) 60%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
 }
 
 .nav-link:hover,
+.nav-link:focus-visible,
 .nav-link.active {
   color: white;
+  transform: translateY(-1px);
+}
+
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.active::before {
+  opacity: 0;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 .menu-line {
@@ -120,13 +183,26 @@ button {
   font-size: 1.8rem;
   text-transform: uppercase;
   border-bottom: 1px solid rgba(255,255,255,.08);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity .4s ease, transform .45s cubic-bezier(.22, 1, .36, 1), color .25s ease;
 }
 
-.mobile-menu span {
-  margin-right: 1rem;
-  font: 600 .6rem "Inter", sans-serif;
+.mobile-menu a:hover,
+.mobile-menu a:focus-visible {
   color: var(--acid);
 }
+
+.mobile-menu-open a {
+  opacity: 1;
+  transform: none;
+}
+
+.mobile-menu-open a:nth-child(1) { transition-delay: .08s; }
+.mobile-menu-open a:nth-child(2) { transition-delay: .16s; }
+.mobile-menu-open a:nth-child(3) { transition-delay: .24s; }
+.mobile-menu-open a:nth-child(4) { transition-delay: .32s; }
+.mobile-menu-open a:nth-child(5) { transition-delay: .4s; }
 
 .hero-grid::after {
   content: "";
@@ -2018,88 +2094,4 @@ button {
 #competences,
 #certifications {
   scroll-margin-top: 88px;
-}
-
-/* ---- Mode spectre : vision inversée ---- */
-.spectre-layer,
-.spectre-scan {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .4s ease;
-}
-
-.spectre-layer {
-  /* teinte cyan très froide : l'inversion tire vers le spectre, pas vers un thème clair */
-  background: #dff4f4;
-  mix-blend-mode: difference;
-}
-
-.spectre-scan {
-  z-index: 91;
-  background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 3px),
-    radial-gradient(circle at 50% 45%, transparent 42%, rgba(3, 18, 22, .5) 100%),
-    linear-gradient(rgba(120, 210, 225, .16), rgba(120, 210, 225, .16));
-  mix-blend-mode: multiply;
-}
-
-body.spectre-mode .spectre-layer {
-  opacity: 1;
-  animation: spectre-flicker .62s steps(1, end) both;
-}
-
-body.spectre-mode .spectre-scan {
-  opacity: 1;
-  animation: spectre-scan-in .5s ease-out both;
-}
-
-@keyframes spectre-flicker {
-  0% { opacity: 0; }
-  14% { opacity: .68; }
-  22% { opacity: .12; }
-  38% { opacity: .92; }
-  48% { opacity: .4; }
-  62% { opacity: 1; }
-  74% { opacity: .62; }
-  100% { opacity: 1; }
-}
-
-@keyframes spectre-scan-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.spectre-badge {
-  position: fixed;
-  left: 50%;
-  bottom: 18px;
-  z-index: 92;
-  transform: translateX(-50%);
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, .3);
-  background: #080a0d;
-  color: #f2f0e9;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .24em;
-  pointer-events: none;
-}
-
-.spectre-toggle {
-  padding: 6px 10px;
-  border: 1px solid rgba(212, 177, 119, .32);
-  color: rgba(238, 229, 213, .58);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  transition: color .25s ease, border-color .25s ease;
-}
-
-.spectre-toggle:hover,
-.spectre-toggle:focus-visible {
-  border-color: #d5b77f;
-  color: #d5b77f;
 }

@@ -39,9 +39,8 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-9 text-[11px] font-semibold tracking-[0.2em] text-white/60 md:flex">
-          {navItems.map((item, index) => (
+          {navItems.map((item) => (
             <Link key={item.to} to={item.to} className="nav-link">
-              <span className="mr-2 text-acid/70">0{index + 1}</span>
               {item.label}
             </Link>
           ))}
@@ -71,9 +70,8 @@ export default function Header() {
       </div>
 
       <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
-        {mobileItems.map((item, index) => (
+        {mobileItems.map((item) => (
           <Link key={item.to} to={item.to} onClick={closeMenu}>
-            <span>0{index + 1}</span>
             {item.label}
           </Link>
         ))}
