@@ -1448,7 +1448,7 @@ button {
   align-items: center;
   gap: 11px;
   height: 44px;
-  padding: 0 18px 0 15px;
+  padding: 0 18px;
   border: 1px solid rgba(255,255,255,.24);
   background: #080a0d;
   color: #f2f0e9;
@@ -1464,15 +1464,9 @@ button {
   color: var(--acid);
 }
 
-.modal-back-arrow {
-  width: 8px;
-  height: 8px;
-  border-left: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-}
-
 .modal-close {
+  position: relative;
+  flex: 0 0 auto;
   width: 44px;
   height: 44px;
   background: #080a0d;

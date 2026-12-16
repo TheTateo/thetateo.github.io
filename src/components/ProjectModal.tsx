@@ -59,7 +59,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             aria-label="Retour à la liste des projets"
             ref={backRef}
           >
-            <span className="modal-back-arrow" aria-hidden="true" />
             RETOUR
           </button>
 
