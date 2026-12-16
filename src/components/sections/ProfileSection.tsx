@@ -48,14 +48,17 @@ export default function ProfileSection() {
           </h2>
 
           <p className="mt-8 max-w-2xl text-base leading-8 text-white/55 md:text-lg">
-            Je m&apos;appelle Tateo, designer pluridisciplinaire fasciné par les
-            interfaces qui racontent une histoire. Mon terrain de jeu se situe
-            entre clarté fonctionnelle et imaginaire science-fictionnel.
+            Je m&apos;appelle Tateo, étudiant à Epitech Strasbourg après un BTS
+            CIEL option informatique et réseaux. Je cherche une alternance en
+            cybersécurité à partir de janvier 2027, avec un intérêt marqué pour
+            le développement, l&apos;IA et le cloud.
           </p>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/55">
-            Chaque projet est une nouvelle planète : je l&apos;observe, je
-            comprends ses lois, puis je construis le système visuel qui lui
-            donnera vie.
+            Deux stages m&apos;ont donné de la pratique : l&apos;analyse de logs
+            dans un centre opérationnel de sécurité à Rennes, puis le
+            développement en Python d&apos;un outil de détection sur images IRM
+            chez Fujimune. À côté, je code mes propres projets et je les mets
+            en ligne — celui-ci en fait partie.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
