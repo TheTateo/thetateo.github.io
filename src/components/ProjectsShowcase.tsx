@@ -62,6 +62,7 @@ export default function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
             <span className="project-arrow">
               <Arrow diagonal />
             </span>
+            <span className="project-sweep" aria-hidden="true" />
           </button>
         ))}
       </div>
