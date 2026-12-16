@@ -51,13 +51,13 @@ export default function Footer() {
       </div>
 
       <div className="footer-content relative z-10 w-full 2xl:px-[clamp(4rem,7vw,9rem)]">
-        <p className="text-[10px] font-bold tracking-[0.3em]">PROCHAINE MISSION</p>
+        <p className="text-[10px] font-bold tracking-[0.3em]">PROCHAIN PALIER</p>
 
         <div className="mt-5 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <h2 className="font-display max-w-5xl text-[clamp(4rem,10vw,9rem)] 2xl:text-[clamp(4rem,9.3vw,8.4rem)] font-medium uppercase leading-[0.75] tracking-[-0.06em]">
-            CRÉONS LE
+            LA PROCHAINE
             <br />
-            PROCHAIN MONDE.
+            MISSION COMMENCE ICI.
             <Link
               to="/admin"
               aria-label="Administration"
@@ -70,9 +70,9 @@ export default function Footer() {
           <Link
             to="/contact"
             className="contact-orbit"
-            aria-label="Me contacter"
+            aria-label="Lancer la mission : me contacter"
           >
-            <span>ME CONTACTER</span>
+            <span>LANCER LA MISSION</span>
             <Arrow diagonal />
           </Link>
         </div>
@@ -103,7 +103,7 @@ export default function Footer() {
           </svg>
 
           <div className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <span>{siteConfig.firstName} {siteConfig.lastName} — PORTFOLIO</span>
+            <span>{siteConfig.firstName} {siteConfig.lastName} · PORTFOLIO</span>
             <Link to="/mentions-legales" className="footer-meta-link">
               MENTIONS LÉGALES
             </Link>
