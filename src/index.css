@@ -1904,11 +1904,7 @@ button {
   animation: page-transmat-in 420ms cubic-bezier(.2, .7, .2, 1) both;
 }
 
-/* ---- Badge de niveau : barre d'XP ---- */
-@keyframes level-xp-gain {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(.72); }
-}
+/* ---- Badge de niveau : barre d'EXP ---- */
 
 .level-xp {
   margin-top: 10px;
@@ -1929,8 +1925,4 @@ button {
     color-mix(in srgb, var(--acid) 55%, transparent),
     var(--acid)
   );
-}
-
-[data-scroll-reveal].scroll-revealed .level-xp-fill {
-  animation: level-xp-gain 1100ms cubic-bezier(.2, .7, .2, 1) 120ms both;
 }
