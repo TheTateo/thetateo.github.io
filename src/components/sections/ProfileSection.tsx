@@ -57,8 +57,7 @@ export default function ProfileSection() {
             Deux stages m&apos;ont donné de la pratique : l&apos;analyse de logs
             dans un centre opérationnel de sécurité à Rennes, puis le
             développement en Python d&apos;un outil de détection sur images IRM
-            chez Fujimune. À côté, je code mes propres projets et je les mets
-            en ligne — celui-ci en fait partie.
+            chez Fujimune.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
