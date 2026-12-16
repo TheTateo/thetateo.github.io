@@ -1,4 +1,5 @@
 import ProfileSection from "../components/sections/ProfileSection";
+import GamingSection from "../components/sections/GamingSection";
 import ProjectsSection from "../components/sections/ProjectsSection";
 import SkillsSection from "../components/sections/SkillsSection";
 import CertificationsSection from "../components/sections/CertificationsSection";
@@ -86,6 +87,7 @@ export default function Home() {
       </section>
 
       <ProfileSection />
+      <GamingSection />
       <ProjectsSection featuredOnly />
       <SkillsSection />
       <CertificationsSection />
