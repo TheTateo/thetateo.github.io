@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Arrow } from "../Icons";
 import { siteConfig } from "../../data/site";
+import CountUp from "../CountUp";
 import photo from "../../assets/photo.png";
 
 export default function ProfileSection() {
@@ -33,9 +34,17 @@ export default function ProfileSection() {
             </div>
           </div>
 
-          <div className="absolute -bottom-7 -right-3 border border-white/15 bg-ink p-4 md:right-8">
-            <div className="font-display text-3xl text-acid">LVL. 40</div>
+          <div className="level-badge absolute -bottom-7 -right-3 border border-white/15 bg-ink p-4 md:right-8">
+            <div
+              className="font-display text-3xl tabular-nums text-acid"
+              aria-label="Niveau 40"
+            >
+              LVL. <CountUp to={40} duration={1100} />
+            </div>
             <div className="data-label">ETUDIANT EPITECH</div>
+            <div className="level-xp" aria-hidden="true">
+              <span className="level-xp-fill" />
+            </div>
           </div>
         </div>
 
