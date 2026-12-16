@@ -5,19 +5,17 @@ type LevelMeterProps = {
   from?: number;
   /** Niveau maximum à atteindre. */
   to: number;
-  /** Pause au début de la montée, en millisecondes. */
+  /** Pause minimale entre deux coups d'EXP, en millisecondes. */
   pauseMin?: number;
-  /** Pause à l'approche du niveau maximum, en millisecondes. */
+  /** Pause maximale entre deux coups d'EXP, en millisecondes. */
   pauseMax?: number;
 };
 
+/** Un coup d'EXP, découpé en paliers : un palier par barre à remplir. */
 type Gain = {
   start: number;
   end: number;
-  fromLevel: number;
-  fromXp: number;
-  toLevel: number;
-  toXp: number;
+  steps: Array<{ level: number; from: number; to: number }>;
 };
 
 const prefersReducedMotion = () =>
@@ -28,9 +26,39 @@ const randomBetween = (min: number, max: number) => min + Math.random() * (max -
 
 const easeOut = (value: number) => 1 - Math.pow(1 - value, 3);
 
+/** Découpe un gain de `bars` barres en remplissages successifs, niveau par niveau. */
+function splitIntoSteps(level: number, xp: number, bars: number, maxLevel: number) {
+  const steps: Array<{ level: number; from: number; to: number }> = [];
+  let currentLevel = level;
+  let currentXp = xp;
+  let remaining = bars;
+
+  while (remaining > 0.0001) {
+    const capacity = 1 - currentXp;
+
+    if (remaining >= capacity) {
+      steps.push({ level: currentLevel, from: currentXp, to: 1 });
+      remaining -= capacity;
+      currentXp = 0;
+
+      if (currentLevel < maxLevel) currentLevel += 1;
+      if (currentLevel >= maxLevel) {
+        // Dernière barre : elle doit finir pleine.
+        steps.push({ level: maxLevel, from: 0, to: 1 });
+        return steps;
+      }
+    } else {
+      steps.push({ level: currentLevel, from: currentXp, to: currentXp + remaining });
+      remaining = 0;
+    }
+  }
+
+  return steps;
+}
+
 /**
- * Construit la liste des coups d'EXP : chacun ajoute un nombre irrégulier de
- * barres, puis on marque une pause pendant laquelle plus rien ne bouge.
+ * Construit la liste des coups d'EXP : des paquets irréguliers de plusieurs
+ * barres, séparés par des pauses pendant lesquelles plus rien ne bouge.
  */
 function buildGains(from: number, to: number, pauseMin: number, pauseMax: number): Gain[] {
   const gains: Gain[] = [];
@@ -39,44 +67,21 @@ function buildGains(from: number, to: number, pauseMin: number, pauseMax: number
   let clock = 0;
 
   while (level < to || xp < 1) {
-    // La pause s'allonge à mesure qu'on approche du niveau maximum : les
-    // premiers paliers défilent, les derniers marquent un vrai temps d'arrêt.
-    const climbed = (level - from) / Math.max(1, to - from);
-    const pause = pauseMin + (pauseMax - pauseMin) * Math.pow(climbed, 2.2);
-    clock += Math.max(30, pause * randomBetween(0.85, 1.15));
+    clock += randomBetween(pauseMin, pauseMax);
 
-    // Coup irrégulier : entre 0,9 et 1,8 barre d'EXP.
-    let targetXp = xp + randomBetween(0.9, 1.8);
-    let targetLevel = level;
+    // Coup irrégulier : de 1,5 à 2,7 barres d'EXP d'un seul tenant.
+    const bars = randomBetween(1.2, 2.2);
+    const steps = splitIntoSteps(level, xp, bars, to);
+    const last = steps[steps.length - 1];
 
-    while (targetXp >= 1 && targetLevel < to) {
-      targetXp -= 1;
-      targetLevel += 1;
-    }
-
-    // Au niveau maximum, la barre doit finir pleine.
-    if (targetLevel >= to) {
-      targetLevel = to;
-      targetXp = 1;
-    }
-
-    const barsFilled = targetLevel - level + (targetXp - xp);
-    const duration = Math.max(70, Math.abs(barsFilled) * 80);
-
-    gains.push({
-      start: clock,
-      end: clock + duration,
-      fromLevel: level,
-      fromXp: xp,
-      toLevel: targetLevel,
-      toXp: targetXp,
-    });
+    const duration = Math.max(110, steps.length * 75);
+    gains.push({ start: clock, end: clock + duration, steps });
 
     clock += duration;
-    level = targetLevel;
-    xp = targetXp;
+    level = last.level;
+    xp = last.to;
 
-    if (level === to && xp === 1) break;
+    if (level >= to && xp >= 1) break;
   }
 
   return gains;
@@ -85,43 +90,44 @@ function buildGains(from: number, to: number, pauseMin: number, pauseMax: number
 function readState(gains: Gain[], elapsed: number, from: number) {
   if (!gains.length) return { level: from, xp: 0 };
 
-  const last = gains[gains.length - 1];
-  if (elapsed >= last.end) return { level: last.toLevel, xp: last.toXp };
+  const first = gains[0];
+  if (elapsed < first.start) return { level: from, xp: 0 };
 
   for (const gain of gains) {
-    if (elapsed < gain.start) return { level: gain.fromLevel, xp: gain.fromXp };
+    if (elapsed < gain.start) {
+      const previous = gain.steps[0];
+      return { level: previous.level, xp: previous.from };
+    }
 
     if (elapsed < gain.end) {
       const progress = (elapsed - gain.start) / (gain.end - gain.start);
+      const position = Math.min(progress * gain.steps.length, gain.steps.length - 0.0001);
+      const index = Math.floor(position);
+      const inner = easeOut(position - index);
+      const step = gain.steps[index];
+      return { level: step.level, xp: step.from + (step.to - step.from) * inner };
+    }
 
-      // Passage de niveau : la barre finit de se remplir, puis repart de zéro.
-      if (gain.toLevel > gain.fromLevel) {
-        if (progress < 0.5) {
-          return { level: gain.fromLevel, xp: gain.fromXp + (1 - gain.fromXp) * easeOut(progress / 0.5) };
-        }
-        return { level: gain.toLevel, xp: gain.toXp * easeOut((progress - 0.5) / 0.5) };
-      }
-
-      return {
-        level: gain.fromLevel,
-        xp: gain.fromXp + (gain.toXp - gain.fromXp) * easeOut(progress),
-      };
+    const done = gain.steps[gain.steps.length - 1];
+    if (elapsed >= gain.end && gain === gains[gains.length - 1]) {
+      return { level: done.level, xp: done.to };
     }
   }
 
-  return { level: last.toLevel, xp: last.toXp };
+  const last = gains[gains.length - 1].steps.at(-1)!;
+  return { level: last.level, xp: last.to };
 }
 
 /**
- * Niveau + barre d'EXP : l'EXP tombe par coups irréguliers, séparés par de
- * vraies pauses immobiles. Chaque barre pleine fait gagner un niveau, et la
- * barre du niveau maximum se termine pleine.
+ * Niveau + barre d'EXP : l'EXP tombe par gros paquets irréguliers, séparés par
+ * de vraies pauses. Chaque barre pleine fait gagner un niveau, et la barre du
+ * niveau maximum se termine pleine.
  */
 export default function LevelMeter({
   from = 1,
   to,
-  pauseMin = 45,
-  pauseMax = 300,
+  pauseMin = 140,
+  pauseMax = 240,
 }: LevelMeterProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [state, setState] = useState(() =>
