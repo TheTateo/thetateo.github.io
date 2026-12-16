@@ -20,7 +20,7 @@ export default function Layout() {
       <div className="cursor-glow" aria-hidden="true" />
       <Header />
       <PageTransmat />
-      <main key={pathname} className="page-transmat">
+      <main>
         <Outlet />
       </main>
       <Footer />

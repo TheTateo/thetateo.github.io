@@ -1,4 +1,5 @@
-﻿import { useEffect } from "react";
+﻿import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import type { Project } from "../types";
 
 const formatProjectDate = (value: string) => {
@@ -12,6 +13,12 @@ type ProjectModalProps = {
 };
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const backRef = useRef<HTMLButtonElement | null>(null);
+
+  // Le bouton retour prend le focus à l'ouverture : sortie immédiate au clavier
+  useEffect(() => {
+    backRef.current?.focus();
+  }, []);
   // Fermeture avec Ã‰chap + blocage du scroll de la page derriÃ¨re la modale
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -28,7 +35,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     };
   }, [onClose]);
 
-  return (
+  // Portail : la modale sort des contextes d'empilement des sections
+  return createPortal(
     <div
       className="project-modal"
       role="dialog"
@@ -43,16 +51,30 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       />
 
       <article className="modal-content">
-        <button
-          type="button"
-          className="modal-close"
-          onClick={onClose}
-          aria-label="Fermer le projet"
-        >
-          <span />
-          <span />
-        </button>
+        <div className="modal-actions">
+          <button
+            type="button"
+            className="modal-back"
+            onClick={onClose}
+            aria-label="Retour à la liste des projets"
+            ref={backRef}
+          >
+            <span className="modal-back-arrow" aria-hidden="true" />
+            RETOUR
+          </button>
 
+          <button
+            type="button"
+            className="modal-close"
+            onClick={onClose}
+            aria-label="Fermer le projet"
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+
+        <div className="modal-scroll">
         {project.image && (
           <img
             src={project.image}
@@ -60,7 +82,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           />
         )}
 
-        <div className="p-7 md:p-10">
+        <div className="modal-body p-7 md:p-10">
           {project.technologies.length > 0 && (
             <p className="eyebrow project-modal-technologies">{project.technologies.join(" · ")}</p>
           )}
@@ -100,7 +122,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </p>
           )}
         </div>
+        </div>
       </article>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -1399,26 +1399,80 @@ button {
 
 .modal-content {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(920px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: 100%;
+  overflow: hidden;
   border: 1px solid rgba(255,255,255,.14);
   background: #0b0e12;
   animation: modal-in .5s cubic-bezier(.2,.8,.2,1);
   clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
 }
 
-.modal-content > img {
+.modal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Sans visuel, le texte démarre sous la barre de boutons */
+.modal-scroll > .modal-body:first-child {
+  padding-top: 82px;
+}
+
+.modal-scroll > img {
   width: 100%;
   height: min(45vh, 450px);
   object-fit: cover;
 }
 
-.modal-close {
+.modal-actions {
   position: absolute;
   z-index: 3;
+  left: 18px;
   right: 18px;
   top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.modal-actions > * {
+  pointer-events: auto;
+}
+
+.modal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 44px;
+  padding: 0 18px 0 15px;
+  border: 1px solid rgba(255,255,255,.24);
+  background: #080a0d;
+  color: #f2f0e9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  transition: border-color .25s ease, color .25s ease;
+}
+
+.modal-back:hover,
+.modal-back:focus-visible {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+.modal-back-arrow {
+  width: 8px;
+  height: 8px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.modal-close {
   width: 44px;
   height: 44px;
   background: #080a0d;
@@ -1867,11 +1921,6 @@ button {
   100% { transform: scaleX(1); opacity: 0; }
 }
 
-@keyframes page-transmat-in {
-  from { opacity: 0; transform: translateY(10px) scale(1.008); }
-  to { opacity: 1; transform: none; }
-}
-
 .transmat-overlay {
   position: fixed;
   inset: 0;
@@ -1899,10 +1948,6 @@ button {
 
 .transmat-overlay::before { top: 50%; }
 .transmat-overlay::after { top: calc(50% + 7px); opacity: .45; animation-delay: 45ms; }
-
-.page-transmat {
-  animation: page-transmat-in 420ms cubic-bezier(.2, .7, .2, 1) both;
-}
 
 /* ---- Badge de niveau : barre d'EXP ---- */
 
