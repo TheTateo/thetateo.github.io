@@ -41,7 +41,7 @@ export default function CertificationsSection() {
             {certifications.map((certification) => (
               <article
                 key={certification.id}
-                className="flex h-full flex-col border border-white/10 bg-white/[0.025] p-6 transition hover:border-acid/40 hover:bg-white/[0.04] md:p-7"
+                className="cert-card flex h-full flex-col border border-white/10 bg-white/[0.025] p-6 transition hover:border-acid/40 hover:bg-white/[0.04] md:p-7"
               >
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <span className="border border-acid/30 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-acid">

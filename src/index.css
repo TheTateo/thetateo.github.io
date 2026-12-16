@@ -2048,3 +2048,82 @@ button {
     animation: project-sweep 820ms cubic-bezier(.2, .7, .2, 1);
   }
 }
+
+/* ---- Reflet métallique des badges ---- */
+@keyframes cert-sheen {
+  0% { transform: translateX(-230%) rotate(16deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateX(330%) rotate(16deg); opacity: 0; }
+}
+
+.cert-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Teinte holographique permanente, très discrète */
+.cert-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    transparent 30%,
+    rgba(172, 58, 207, .07) 45%,
+    rgba(255, 255, 255, .06) 52%,
+    transparent 68%
+  );
+}
+
+/* Bande de reflet qui traverse la carte */
+.cert-card::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: 0;
+  z-index: 1;
+  width: 42%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-230%) rotate(16deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, .12) 28%,
+    rgba(255, 255, 255, .42) 48%,
+    rgba(196, 122, 240, .32) 60%,
+    transparent
+  );
+}
+
+.cert-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Reflet de bienvenue, une seule fois, à l'entrée en vue */
+[data-scroll-reveal].scroll-revealed .cert-card::after {
+  animation: cert-sheen 1150ms cubic-bezier(.2, .7, .2, 1) 320ms both;
+}
+
+[data-scroll-reveal].scroll-revealed .cert-card:nth-child(3n + 2)::after {
+  animation-delay: 460ms;
+}
+
+[data-scroll-reveal].scroll-revealed .cert-card:nth-child(3n)::after {
+  animation-delay: 600ms;
+}
+
+@media (hover: hover) {
+  .cert-card:hover::after {
+    animation: cert-sheen 900ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .cert-card:hover {
+    transform: translateY(-2px);
+  }
+}
