@@ -961,17 +961,17 @@ button {
 
 .footer-symbol-fills span:nth-child(1) {
   left: 0;
-  animation-delay: -7.531s;
+  animation-delay: -7.148s;
 }
 
 .footer-symbol-fills span:nth-child(2) {
   left: 34.02%;
-  animation-delay: -4.5s;
+  animation-delay: -4.410s;
 }
 
 .footer-symbol-fills span:nth-child(3) {
   left: 68.04%;
-  animation-delay: -1.559s;
+  animation-delay: -1.670s;
 }
 
 @keyframes footer-hexagon-fill {
@@ -1029,7 +1029,7 @@ button {
   stroke: #ffe7b1;
   stroke-linecap: square;
   stroke-linejoin: miter;
-  stroke-dasharray: 42 4000;
+  stroke-dasharray: 42 12000;
   stroke-dashoffset: 0;
   filter: drop-shadow(0 0 5px rgba(255, 218, 151, .95));
 }
@@ -1083,21 +1083,23 @@ button {
 }
 
 .footer-symbol-emblems span:nth-child(1) {
-  animation-delay: -7.531s;
+  animation-delay: -7.148s;
 }
 
 .footer-symbol-emblems span:nth-child(2) {
-  animation-delay: -4.5s;
+  animation-delay: -4.410s;
 }
 
 .footer-symbol-emblems span:nth-child(3) {
-  animation-delay: -1.559s;
+  animation-delay: -1.670s;
 }
 
 @keyframes footer-flow-route {
   0% { opacity: .95; stroke-dashoffset: 0; }
-  99% { opacity: .95; stroke-dashoffset: -3004; }
-  100% { opacity: 0; stroke-dashoffset: -3004; }
+  6% { opacity: .95; stroke-dashoffset: -4000; }
+  96% { opacity: .95; stroke-dashoffset: -6980; }
+  99% { opacity: .95; stroke-dashoffset: -10380; }
+  100% { opacity: 0; stroke-dashoffset: -10380; }
 }
 
 @keyframes footer-emblem-pulse {

@@ -35,12 +35,12 @@ export default function Footer() {
         </div>
         <svg className="footer-circuit" viewBox="0 0 1940 620">
           <g className="footer-circuit-traces">
-            <path className="footer-route footer-route-hunter" d="M-3200 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H5140" />
-            <path className="footer-route footer-route-hunter" d="M-3200 310H10V437L310 610L610 437V310H670V437L970 610L1270 437V310H1330V437L1630 610L1930 437V310H5140" />
+            <path className="footer-route footer-route-hunter" d="M-4000 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H5340" />
+            <path className="footer-route footer-route-hunter" d="M-4000 310H10V437L310 610L610 437V310H670V437L970 610L1270 437V310H1330V437L1630 610L1930 437V310H5340" />
           </g>
           <g className="footer-circuit-flow">
-            <path className="footer-flow-route footer-flow-connected footer-flow-upper" d="M-12 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H1952" />
-            <path className="footer-flow-route footer-flow-connected footer-flow-lower" d="M-12 310H10V437L310 610L610 437V310H670V437L970 610L1270 437V310H1330V437L1630 610L1930 437V310H1952" />
+            <path className="footer-flow-route footer-flow-connected footer-flow-upper" d="M-4000 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H5340" />
+            <path className="footer-flow-route footer-flow-connected footer-flow-lower" d="M-4000 310H10V437L310 610L610 437V310H670V437L970 610L1270 437V310H1330V437L1630 610L1930 437V310H5340" />
           </g>
         </svg>
         <div className="footer-symbol-emblems">
@@ -54,7 +54,7 @@ export default function Footer() {
         <p className="text-[10px] font-bold tracking-[0.3em]">PROCHAIN PALIER</p>
 
         <div className="mt-5 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
-          <h2 className="font-display max-w-5xl text-[clamp(2.6rem,10vw,9rem)] 2xl:text-[clamp(2.6rem,9.3vw,8.4rem)] font-medium uppercase leading-[0.75] tracking-[-0.06em]">
+          <h2 className="font-display max-w-5xl text-[clamp(2.6rem,10vw,7rem)] 2xl:text-[clamp(2.6rem,9.3vw,7rem)] font-medium uppercase leading-[0.75] tracking-[-0.06em]">
             LA PROCHAINE
             <br />
             MISSION COMMENCE ICI.
