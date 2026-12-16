@@ -13,13 +13,14 @@ type ProjectModalProps = {
 };
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const backRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
 
-  // Le bouton retour prend le focus à l'ouverture : sortie immédiate au clavier
+  // La croix prend le focus à l'ouverture : sortie immédiate au clavier
   useEffect(() => {
-    backRef.current?.focus();
+    closeRef.current?.focus();
   }, []);
-  // Fermeture avec Ã‰chap + blocage du scroll de la page derriÃ¨re la modale
+
+  // Fermeture avec Échap + blocage du scroll de la page derrière la modale
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -54,18 +55,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className="modal-actions">
           <button
             type="button"
-            className="modal-back"
-            onClick={onClose}
-            aria-label="Retour à la liste des projets"
-            ref={backRef}
-          >
-            RETOUR
-          </button>
-
-          <button
-            type="button"
             className="modal-close"
             onClick={onClose}
+            ref={closeRef}
             aria-label="Fermer le projet"
           >
             <span />

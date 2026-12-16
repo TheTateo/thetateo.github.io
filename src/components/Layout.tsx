@@ -4,6 +4,7 @@ import { useMouseGlow } from "../hooks/useMouseGlow";
 import Footer from "./Footer";
 import Header from "./Header";
 import PageTransmat from "./PageTransmat";
+import SpectreMode from "./SpectreMode";
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -20,6 +21,7 @@ export default function Layout() {
       <div className="cursor-glow" aria-hidden="true" />
       <Header />
       <PageTransmat />
+      <SpectreMode />
       <main>
         <Outlet />
       </main>

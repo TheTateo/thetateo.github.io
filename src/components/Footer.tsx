@@ -33,11 +33,6 @@ export default function Footer() {
           <span />
           <span />
         </div>
-        <div className="footer-symbol-art">
-          <span className="footer-symbol-art-piece" />
-          <span className="footer-symbol-art-piece" />
-          <span className="footer-symbol-art-piece" />
-        </div>
         <svg className="footer-circuit" viewBox="0 0 1940 620">
           <g className="footer-circuit-traces">
             <path className="footer-route footer-route-hunter" d="M-12 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H1952" />
@@ -127,6 +122,14 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+
+            <button
+              type="button"
+              className="spectre-toggle"
+              onClick={() => window.dispatchEvent(new Event("spectre:toggle"))}
+            >
+              MODE SPECTRE
+            </button>
 
             <span className="footer-location">FRANCE</span>
           </div>
