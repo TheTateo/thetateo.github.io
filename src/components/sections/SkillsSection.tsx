@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import BackLink from "../BackLink";
 import SectionIndex from "../SectionIndex";
@@ -7,6 +7,85 @@ import { useSkills } from "../../context/SkillsContext";
 import { formatIndex } from "../../lib/utils";
 
 const UNCATEGORIZED = "Sans catégorie";
+
+/** Pictogramme d'inventaire : un glyphe générique par famille d'outil,
+    pour que la grille ne soit pas qu'une suite de cadres vides. */
+function toolGlyph(name: string): ReactNode {
+  const key = name.toLowerCase();
+
+  if (/(git|github|gitlab|bitbucket)/.test(key)) {
+    return (
+      <>
+        <circle cx="7" cy="6" r="2.2" />
+        <circle cx="7" cy="18" r="2.2" />
+        <circle cx="17" cy="9" r="2.2" />
+        <path d="M7 8.2v7.6M9.2 6.4c3.2 0 5.6.8 5.8 2.4" />
+      </>
+    );
+  }
+
+  if (/(figma|photoshop|illustrator|canva|design|xd)/.test(key)) {
+    return (
+      <>
+        <path d="M4 20h4l10-10-4-4L4 16z" />
+        <path d="m14 6 4 4" />
+      </>
+    );
+  }
+
+  if (/(docker|kubernetes|container|podman)/.test(key)) {
+    return (
+      <>
+        <path d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6z" />
+        <path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8" />
+      </>
+    );
+  }
+
+  if (/(kali|burp|wireshark|nmap|security|sécurité|cyber)/.test(key)) {
+    return (
+      <>
+        <path d="M12 3 19 6v5.6c0 4.1-2.9 7.2-7 9.4-4.1-2.2-7-5.3-7-9.4V6z" />
+        <path d="m9 12 2.2 2.2L15.4 10" />
+      </>
+    );
+  }
+
+  if (/(notion|obsidian|docs|office|word|excel|notes)/.test(key)) {
+    return (
+      <>
+        <path d="M6 3h8l4 4v14H6z" />
+        <path d="M9.5 10h5M9.5 13.5h5M9.5 17h3" />
+      </>
+    );
+  }
+
+  if (/(linux|bash|shell|terminal|powershell|wsl)/.test(key)) {
+    return (
+      <>
+        <rect x="3" y="4.5" width="18" height="15" rx="1.6" />
+        <path d="m7.5 10.5 2.4 2-2.4 2M13 14.5h3.5" />
+      </>
+    );
+  }
+
+  if (/(vscode|vs code|code|idea|studio|editor)/.test(key)) {
+    return (
+      <>
+        <path d="M9 7.5 4.5 12 9 16.5M15 7.5 19.5 12 15 16.5" />
+        <path d="M13 5.5 11 18.5" />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <rect x="7" y="7" width="10" height="10" rx="1.2" />
+      <path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5" />
+    </>
+  );
+}
+
 
 /** Six emplacements de contact fixes sur le radar. */
 const CONTACTS = [
@@ -124,13 +203,29 @@ export default function SkillsSection() {
         <div className="skill-tools">
           <div className="skill-tools-head">
             <span>LOGICIELS UTILISÉS</span>
-            <span>STACK ACTIVE</span>
+            <span>{String(tools.length).padStart(2, "0")} OUTILS</span>
           </div>
 
           <ul className="skill-tool-grid">
-            {tools.map((tool) => (
+            {tools.map((tool, index) => (
               <li key={tool} className="skill-tool">
-                {tool}
+                <span className="skill-tool-top">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="skill-tool-glyph"
+                  >
+                    {toolGlyph(tool)}
+                  </svg>
+                  <span className="skill-tool-index">{formatIndex(index)}</span>
+                </span>
+                <span className="skill-tool-name">{tool}</span>
+                <span className="skill-tool-bar" aria-hidden="true" />
               </li>
             ))}
           </ul>
