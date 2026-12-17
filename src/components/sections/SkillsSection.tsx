@@ -149,17 +149,6 @@ export default function SkillsSection() {
               </li>
             ))}
 
-            {/* Emplacements libres : la rangée garde son rythme quand la base
-                ne contient que deux ou trois logiciels. */}
-            {Array.from({
-              length: tools.length < 6 ? Math.min(6 - tools.length, 3) : 0,
-            }).map((_, index) => (
-              <li
-                key={`empty-${index}`}
-                className="skill-tool is-empty"
-                aria-hidden="true"
-              />
-            ))}
           </ul>
         </div>
       )}
