@@ -1508,6 +1508,8 @@ button {
 }
 
 .skill-tool-index {
+  /* Reste collé à droite, que la tuile ait un logo ou non. */
+  margin-left: auto;
   font-family: "Inter", sans-serif;
   font-size: 8px;
   font-weight: 700;
