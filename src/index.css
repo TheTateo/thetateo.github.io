@@ -3018,31 +3018,3 @@ button {
   scroll-margin-top: 88px;
 }
 
-/* Emplacement vide : même gabarit, en pointillés très discrets, pour que la
-   rangée reste lisible quand il y a peu de logiciels. */
-.skill-tool.is-empty {
-  border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.008);
-  transform: none;
-}
-
-.skill-tool.is-empty:hover {
-  border-color: rgba(255, 255, 255, 0.07);
-  background: rgba(255, 255, 255, 0.008);
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-tool.is-empty {
-    transition: none;
-  }
-}
-
-/* Sur mobile, les emplacements vides mangeraient une rangée entière : on ne
-   garde que les logiciels réellement présents. */
-@media (max-width: 640px) {
-  .skill-tool.is-empty {
-    display: none;
-  }
-}
