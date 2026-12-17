@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { Arrow } from "./Icons";
 import { siteConfig } from "../data/site";
 import { useLiveInView } from "../hooks/useLiveInView";
 
@@ -139,7 +140,10 @@ export default function Footer() {
 
           <div className="footer-actions">
             <Link to="/contact" className="footer-contact">
-              ME CONTACTER
+              <span className="footer-contact-label">ME CONTACTER</span>
+              <span className="footer-contact-arrow" aria-hidden="true">
+                <Arrow />
+              </span>
             </Link>
             <a href="#top" className="footer-back">
               ↑ REVENIR EN ORBITE

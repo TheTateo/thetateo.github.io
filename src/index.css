@@ -2496,25 +2496,83 @@ button {
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
+/* Bouton principal du footer : liseré doré au repos, remplissage qui monte
+   au survol, flèche qui avance et léger décollement. */
 .footer-contact {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.85rem 1.6rem;
-  border: 1px solid var(--exotic);
+  gap: 0.85rem;
+  min-height: 46px;
+  padding: 0.9rem 1.7rem;
+  border: 1px solid color-mix(in srgb, var(--exotic) 72%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--exotic) 14%, transparent),
+    rgba(0, 0, 0, 0) 72%
+  );
   font-family: "Inter", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.2em;
   color: var(--exotic);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: color 0.28s ease, border-color 0.28s ease, transform 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Remplissage doré qui monte depuis le bas. */
+.footer-contact::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--exotic);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  content: "";
+}
+
+.footer-contact-arrow {
+  display: inline-flex;
+  transition: transform 0.28s ease;
 }
 
 .footer-contact:hover,
 .footer-contact:focus-visible {
-  background: var(--exotic);
   color: var(--ink);
+  border-color: var(--exotic);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--exotic) 22%, transparent);
+}
+
+.footer-contact:hover::before,
+.footer-contact:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.footer-contact:hover .footer-contact-arrow,
+.footer-contact:focus-visible .footer-contact-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact,
+  .footer-contact::before,
+  .footer-contact-arrow {
+    transition: none;
+  }
+
+  .footer-contact:hover,
+  .footer-contact:focus-visible {
+    transform: none;
+  }
+
+  .footer-contact:hover .footer-contact-arrow,
+  .footer-contact:focus-visible .footer-contact-arrow {
+    transform: none;
+  }
 }
 
 .footer-back {
