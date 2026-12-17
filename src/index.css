@@ -874,6 +874,19 @@ button {
   mask-image: url("./assets/symbole_arcaniste.svg");
   background-color: #f0c53f;
   opacity: 0.18;
+  transition: opacity 0.3s ease;
+}
+
+/* La fiche ouverte recouvre l'emblème : on l'efface pour qu'il n'en reste pas
+   des éclats visibles sur le bord droit. */
+#projets:has(.projects-split-open) .projects-symbol-mask {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-symbol-mask {
+    transition: none;
+  }
 }
 
 .certifications-symbol-mask {
@@ -2584,7 +2597,9 @@ button {
 
 /* --- Projets : liste à gauche, aperçu à droite -------------------------- */
 .projects-split {
-  --preview-width: min(400px, 33vw);
+  /* La fiche occupe la moitié de la largeur : assez large pour être lue
+     confortablement, et sa place reste réservée en permanence pour que les
+     lignes de gauche ne bougent pas à l'ouverture. */
   --preview-gap: clamp(1.5rem, 3vw, 2.5rem);
   display: flex;
   align-items: flex-start;
@@ -2609,7 +2624,7 @@ button {
   position: sticky;
   top: 7rem;
   flex: 0 0 auto;
-  width: var(--preview-width);
+  width: calc((100% - var(--preview-gap)) / 2);
   margin-left: var(--preview-gap);
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -2619,9 +2634,10 @@ button {
   opacity: 1;
 }
 
-/* Largeur fixe à l'intérieur : le texte ne se réétale pas pendant l'ouverture. */
+/* La colonne garde la même largeur ouverte ou fermée : le texte ne se
+   réétale pas pendant l'ouverture. */
 .project-preview-inner {
-  width: var(--preview-width);
+  width: 100%;
   border: 1px solid color-mix(in srgb, var(--legendary-text) 30%, transparent);
   background: #0a0d13;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
