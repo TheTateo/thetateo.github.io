@@ -1,129 +1,176 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../data/site";
-import footerRoots from "../assets/footer-roots.svg";
-import { Arrow } from "./Icons";
+import { useLiveInView } from "../hooks/useLiveInView";
 
-const footerRootBranches = [
-  { x: 82, y: 57 },
-  { x: 178, y: 99 },
-  { x: 280, y: 66 },
-  { x: 384, y: 110 },
-  { x: 492, y: 53 },
-  { x: 592, y: 105 },
-  { x: 700, y: 63 },
-  { x: 802, y: 111 },
-  { x: 912, y: 51 },
-  { x: 1011, y: 106 },
-  { x: 1123, y: 64 },
-  { x: 1227, y: 113 },
-  { x: 1337, y: 54 },
-  { x: 1435, y: 106 },
-  { x: 1546, y: 62 },
-  { x: 1651, y: 111 },
-  { x: 1757, y: 52 },
-  { x: 1859, y: 107 },
+type Planet = {
+  /** Nom de la destination Destiny 2, affiché au-dessus de la planète. */
+  destination: string;
+  name: string;
+  to: string;
+  /** Rayon en pixels : c'est lui qui donne la hiérarchie visuelle. */
+  radius: number;
+  /** Destination de Destiny 2 dont la planète reprend l'aspect. */
+  surface: "europa" | "nessus" | "titan" | "luna";
+  fill: string;
+  ring: string;
+  /** État survol montré au repos, comme une planète déjà visée. */
+  active?: boolean;
+};
+
+const planets: Planet[] = [
+  {
+    destination: "EUROPE",
+    name: "PROFIL",
+    to: "/#profil",
+    radius: 52,
+    fill: "#8FB2D9",
+    ring: "#D6E6F5",
+    surface: "europa",
+    active: true,
+  },
+  {
+    destination: "NESSOS",
+    name: "PROJETS",
+    to: "/#projets",
+    radius: 40,
+    fill: "#C2613F",
+    ring: "#E8A07A",
+    surface: "nessus",
+  },
+  {
+    destination: "TITAN",
+    name: "COMPÉTENCES",
+    to: "/#competences",
+    radius: 46,
+    fill: "#2F6F7D",
+    ring: "#7FC8D4",
+    surface: "titan",
+  },
+  {
+    destination: "LA LUNE",
+    name: "PARCOURS",
+    to: "/parcours",
+    radius: 36,
+    fill: "#96938A",
+    ring: "#D6D2C6",
+    surface: "luna",
+  },
 ];
 
 export default function Footer() {
+  // Le ciel du pied de page s'anime seulement quand on le regarde.
+  const footer = useLiveInView<HTMLElement>();
+
   return (
-    <footer className="site-footer relative border-t border-white/10 px-5 py-24 md:px-10 md:py-32">
-      <div className="footer-symbol" aria-hidden="true">
-        <div className="footer-symbol-fills">
-          <span />
-          <span />
-          <span />
+    <footer className="site-footer" ref={footer}>
+      <div className="footer-stars" aria-hidden="true" />
+      <span className="footer-shooting-star-field" aria-hidden="true">
+        <span className="footer-shooting-star">
+          <span className="footer-shooting-star-streak" />
+        </span>
+      </span>
+
+      <div className="relative z-10 w-full px-5 py-12 md:px-10 md:py-12 2xl:px-[clamp(4rem,7vw,9rem)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <p className="footer-label">ORBITE</p>
+          <p className="footer-signal">SIGNAL ÉTABLI · STRASBOURG, FR</p>
         </div>
-        <svg className="footer-circuit" viewBox="0 0 1940 620">
-          <g className="footer-circuit-traces">
-            <path className="footer-route footer-route-hunter" d="M-4000 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H5340" />
-            <path className="footer-route footer-route-hunter" d="M-4000 310H10V437L310 610L610 437V310H670V437L970 610L1270 437V310H1330V437L1630 610L1930 437V310H5340" />
-          </g>
-          <g className="footer-circuit-flow">
-            <path className="footer-flow-route footer-flow-connected footer-flow-upper" d="M-4000 310H10V183L310 10L610 183V310H670V183L970 10L1270 183V310H1330V183L1630 10L1930 183V310H5340" />
-            <path className="footer-flow-route footer-flow-connected footer-flow-lower" d="M-4000 310H10V437L310 610L610 437V310H670V437L970 610L1270 437V310H1330V437L1630 610L1930 437V310H5340" />
-          </g>
-        </svg>
-        <div className="footer-symbol-emblems">
-          <span />
-          <span />
-          <span />
+
+        <h2 className="footer-title">CHOISIR UNE DESTINATION</h2>
+
+        <div className="footer-orbit">
+          <span className="footer-orbit-path" aria-hidden="true" />
+
+          <ul className="footer-planets">
+            {planets.map((planet) => (
+              <li
+                key={planet.name}
+                className={`footer-planet${planet.active ? " footer-planet-active" : ""}`}
+                style={
+                  {
+                    "--planet-size": `${planet.radius * 2}px`,
+                    "--planet-fill": planet.fill,
+                    "--planet-ring": planet.ring,
+                  } as CSSProperties
+                }
+              >
+                <span className="footer-planet-destination">{planet.destination}</span>
+
+                <Link
+                  to={planet.to}
+                  className={`footer-planet-link footer-planet-${planet.surface}`}
+                >
+                  <span className="footer-planet-slot">
+                    <span className="footer-planet-halo" aria-hidden="true" />
+                    <span className="footer-planet-body" />
+                  </span>
+                  <span className="footer-planet-name">{planet.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <div className="footer-content relative z-10 w-full 2xl:px-[clamp(4rem,7vw,9rem)]">
-        <p className="text-[10px] font-bold tracking-[0.3em]">PROCHAIN PALIER</p>
+      {/* Le cercle de l'horizon occupe toute la largeur : il sort du bloc
+          centré, et les mentions légales vivent à l'intérieur. */}
+      <div className="footer-horizon">
+        <div className="footer-limb" aria-hidden="true">
+          <div className="footer-horizon-planet" />
+          <div className="footer-rim">
+            <span />
+          </div>
+        </div>
 
-        <div className="mt-5 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
-          <h2 className="font-display max-w-5xl text-[clamp(2.6rem,10vw,7rem)] 2xl:text-[clamp(2.6rem,9.3vw,7rem)] font-medium uppercase leading-[0.75] tracking-[-0.06em]">
+        <div className="footer-horizon-inner relative z-10 w-full px-5 md:px-10 2xl:px-[clamp(4rem,7vw,9rem)]">
+          <h2 className="footer-mission">
             LA PROCHAINE
             <br />
             MISSION COMMENCE ICI.
             <Link
               to="/admin"
               aria-label="Administration"
-              className="ml-1 inline-flex size-8 items-center justify-center align-middle text-[0.2em] leading-none text-white/[0.12] transition-colors duration-300 hover:text-white/25 focus-visible:text-acid focus-visible:outline focus-visible:outline-1 focus-visible:outline-acid"
+              className="ml-1 inline-flex size-8 items-center justify-center align-middle text-[0.2em] leading-none text-white/[0.12] transition-colors duration-300 hover:text-white/25 focus-visible:text-exotic focus-visible:outline focus-visible:outline-1 focus-visible:outline-exotic"
             >
               .
             </Link>
           </h2>
 
-          <Link
-            to="/contact"
-            className="contact-orbit"
-            aria-label="Me contacter"
-          >
-            <span>ME CONTACTER</span>
-            <Arrow diagonal />
-          </Link>
-        </div>
-
-        <div className="footer-meta relative mt-20 flex flex-col justify-between gap-5 border-t pt-6 text-[10px] font-bold tracking-[0.16em] md:flex-row md:items-center">
-          <img
-            className="footer-roots"
-            src={footerRoots}
-            alt=""
-            aria-hidden="true"
-          />
-          <svg
-            className="footer-roots-flow"
-            viewBox="0 0 1940 110"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path className="footer-roots-main-flow" pathLength="1" d="M0 82H1940" />
-            {footerRootBranches.map(({ x, y }) => (
-              <path
-                key={x}
-                className="footer-root-branch-flow"
-                d={`M${x} 82V${y}`}
-                pathLength="1"
-                style={{ animationDelay: `${(x / 1940) * 9}s` }}
-              />
-            ))}
-          </svg>
-
-          <div className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <span>{siteConfig.firstName} {siteConfig.lastName} · PORTFOLIO</span>
-            <Link to="/mentions-legales" className="footer-meta-link">
-              MENTIONS LÉGALES
+          <div className="footer-actions">
+            <Link to="/contact" className="footer-contact">
+              ME CONTACTER
             </Link>
+            <a href="#top" className="footer-back">
+              ↑ REVENIR EN ORBITE
+            </a>
           </div>
-          <div className="footer-meta-right relative z-10 flex flex-wrap items-center gap-x-6 gap-y-4 md:gap-x-8">
-            <div className="flex items-center gap-6">
-              {siteConfig.socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footer-meta-link"
-                >
-                  {social.label}
-                </a>
-              ))}
+
+          <div className="footer-meta flex w-full flex-col gap-5 pt-6 text-[10px] font-bold tracking-[0.16em] md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <span>{siteConfig.firstName} {siteConfig.lastName} · PORTFOLIO</span>
+              <Link to="/mentions-legales" className="footer-meta-link">
+                MENTIONS LÉGALES
+              </Link>
             </div>
 
-            <span className="footer-location">FRANCE</span>
+            <div className="footer-meta-right flex flex-wrap items-center gap-x-6 gap-y-4 md:justify-end md:gap-x-8">
+              <div className="flex items-center gap-6">
+                {siteConfig.socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="footer-meta-link"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+
+              <span className="footer-location">FRANCE</span>
+            </div>
           </div>
         </div>
       </div>

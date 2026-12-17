@@ -4,16 +4,13 @@ type SectionIndexProps = {
 };
 
 /**
- * Bandeau d'index de section : libellé, liseré balayé par une lumière à
- * l'entrée en vue, puis mention « CHARGÉE » qui reste affichée.
+ * Bandeau d'index de section : libellé à gauche, liseré balayé par une lumière
+ * à l'entrée en vue. Rien d'autre : pas de statut décoratif.
  */
 export default function SectionIndex({ label }: SectionIndexProps) {
   return (
     <div className="section-index">
       <span className="section-index-label">{label}</span>
-      <span className="section-index-status" aria-hidden="true">
-        CHARGÉE
-      </span>
       <span className="section-index-scan" aria-hidden="true" />
     </div>
   );
