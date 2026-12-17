@@ -1475,10 +1475,10 @@ button {
 }
 
 .skill-tool-glyph {
-  width: 20px;
-  height: 20px;
-  color: color-mix(in srgb, var(--legendary-text) 52%, transparent);
-  transition: color 0.25s ease, transform 0.25s ease;
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.25s ease;
 }
 
 
@@ -1535,8 +1535,7 @@ button {
 }
 
 .skill-tool:hover .skill-tool-glyph {
-  color: var(--legendary-text);
-  transform: translateY(-1px);
+  color: #fff;
 }
 
 .skill-tool:hover .skill-tool-bar {
