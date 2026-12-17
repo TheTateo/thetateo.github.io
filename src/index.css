@@ -2599,10 +2599,10 @@ button {
 
 /* --- Projets : liste à gauche, aperçu à droite -------------------------- */
 .projects-split {
-  /* La fiche occupe la moitié de la largeur : assez large pour être lue
-     confortablement, et sa place reste réservée en permanence pour que les
-     lignes de gauche ne bougent pas à l'ouverture. */
+  /* Au repos la liste occupe toute la largeur ; à l'ouverture, l'aperçu prend
+     la moitié et la liste se resserre d'autant. */
   --preview-gap: clamp(1.5rem, 3vw, 2.5rem);
+  --preview-width: calc((100% - var(--preview-gap)) / 2);
   display: flex;
   align-items: flex-start;
   margin-top: 3.5rem;
@@ -2619,25 +2619,28 @@ button {
   margin-top: clamp(2.5rem, 4vw, 3.5rem);
 }
 
-/* Sa place est réservée en permanence : en ouvrant une fiche, la liste garde
-   exactement la même largeur et aucune ligne ne bouge. Seule l'opacité de la
-   colonne change. */
+/* Fermée, la colonne ne prend aucune place : la liste s'étale sur toute la
+   largeur. Ouverte, elle prend la moitié et la liste se resserre. */
 .projects-preview {
   position: sticky;
   top: 7rem;
   flex: 0 0 auto;
-  width: calc((100% - var(--preview-gap)) / 2);
-  margin-left: var(--preview-gap);
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
 .projects-split-open .projects-preview {
+  width: var(--preview-width);
+  margin-left: var(--preview-gap);
+  overflow: visible;
   opacity: 1;
 }
 
-/* La colonne garde la même largeur ouverte ou fermée : le texte ne se
-   réétale pas pendant l'ouverture. */
+/* La colonne est déjà à sa largeur finale à l'ouverture : le texte se pose
+   directement, sans se réétaler. */
 .project-preview-inner {
   width: 100%;
   border: 1px solid color-mix(in srgb, var(--legendary-text) 30%, transparent);
