@@ -15,25 +15,22 @@ export default function CertificationsSection() {
         aria-hidden="true"
       >
         <div
-          className="certifications-symbol-mask absolute inset-y-[-8%] right-[-12%] w-[86%] bg-acid opacity-[0.055]"
+          className="certifications-symbol-mask absolute inset-y-[-8%] right-[-12%] w-[86%]"
         />
       </div>
 
       <div className="relative z-10">
-        <SectionIndex label="DISTINCTIONS / CERTIFICATIONS" />
+        <SectionIndex label="06 / DISTINCTIONS" />
 
         <header className="mt-10 max-w-3xl">
           <p className="eyebrow">APPRENDRE, PROGRESSER, VALIDER</p>
           <h2 className="section-title mt-4">
-            CERTIFICATIONS<span className="text-acid">.</span>
+            BADGES ET<br />CERTIFICATIONS<span className="text-legendary-text">.</span>
           </h2>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-white/55 md:text-lg">
-            Certifications et badges obtenus au fil de mon parcours.
-          </p>
         </header>
 
         {certifications.length === 0 ? (
-          <p className="mt-12 border-t border-white/10 pt-6 text-sm text-white/40">
+          <p className="mt-12 text-sm text-white/50">
             Les certifications et badges obtenus seront affichés ici.
           </p>
         ) : (
@@ -41,14 +38,14 @@ export default function CertificationsSection() {
             {certifications.map((certification) => (
               <article
                 key={certification.id}
-                className="cert-card flex h-full flex-col border border-white/10 bg-white/[0.025] p-6 transition hover:border-acid/40 hover:bg-white/[0.04] md:p-7"
+                className="cert-card flex h-full flex-col border border-white/10 bg-[#0a0d12] p-6 hover:border-legendary-text/40 hover:bg-[#0e1219] md:p-7"
               >
                 <div className="mb-6 flex items-center justify-between gap-3">
-                  <span className="border border-acid/30 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-acid">
+                  <span className="border border-legendary-text/35 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-legendary-text">
                     {certification.type === "badge" ? "BADGE" : "CERTIFICATION"}
                   </span>
                   {certification.date && (
-                    <span className="text-xs tracking-[0.12em] text-white/40">
+                    <span className="text-xs tracking-[0.12em] text-white/50">
                       {certification.date}
                     </span>
                   )}
@@ -60,7 +57,7 @@ export default function CertificationsSection() {
                   </div>
                 )}
 
-                <h3 className="font-display text-2xl font-semibold uppercase leading-tight tracking-wide">
+                <h3 className="font-display text-2xl leading-tight uppercase">
                   {certification.title}
                 </h3>
                 {certification.issuer && (
@@ -69,7 +66,7 @@ export default function CertificationsSection() {
                   </p>
                 )}
                 {certification.description && (
-                  <p className="mt-4 flex-1 text-sm leading-7 text-white/45">
+                  <p className="mt-4 flex-1 text-sm leading-7 text-white/50">
                     {certification.description}
                   </p>
                 )}
@@ -78,9 +75,9 @@ export default function CertificationsSection() {
                     href={certification.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-acid/40 pb-1 text-xs font-bold tracking-[0.14em] text-acid transition hover:border-acid hover:text-white"
+                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-legendary-text/40 pb-1 text-xs font-bold tracking-[0.14em] text-legendary-text transition hover:border-legendary-text hover:text-white"
                   >
-                    VOIR LE JUSTIFICATIF
+                    JUSTIFICATIF
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}
@@ -89,9 +86,9 @@ export default function CertificationsSection() {
                     href={certification.documentUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-acid/40 pb-1 text-xs font-bold tracking-[0.14em] text-acid transition hover:border-acid hover:text-white"
+                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-legendary-text/40 pb-1 text-xs font-bold tracking-[0.14em] text-legendary-text transition hover:border-legendary-text hover:text-white"
                   >
-                    OUVRIR LE PDF
+                    PDF
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}
