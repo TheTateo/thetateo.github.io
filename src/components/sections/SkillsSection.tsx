@@ -24,7 +24,27 @@ function toolGlyph(name: string): ReactNode {
     );
   }
 
-  if (/(figma|photoshop|illustrator|canva|design|xd)/.test(key)) {
+  if (/(blender|maya|zbrush|3ds|unity|unreal|3d)/.test(key)) {
+    return (
+      <>
+        <path d="M12 3.4 19.4 7.6v8.8L12 20.6 4.6 16.4V7.6z" />
+        <path d="M4.6 7.6 12 11.8l7.4-4.2M12 11.8v8.8" />
+        <path d="M8.3 5.5 15.7 9.7v8.6" opacity=".55" />
+      </>
+    );
+  }
+
+  if (/(tiled|gimp|krita|paint|inkscape|sprite|2d|photo)/.test(key)) {
+    return (
+      <>
+        <rect x="3.4" y="5" width="17.2" height="14" rx="1.4" />
+        <path d="m4.4 16.4 4.6-4.6 3.4 3.4 3-3 4.2 4.2" />
+        <circle cx="9" cy="9.4" r="1.3" />
+      </>
+    );
+  }
+
+  if (/(figma|xd|design|illustrator|canva)/.test(key)) {
     return (
       <>
         <path d="M4 20h4l10-10-4-4L4 16z" />
@@ -227,6 +247,18 @@ export default function SkillsSection() {
                 <span className="skill-tool-name">{tool}</span>
                 <span className="skill-tool-bar" aria-hidden="true" />
               </li>
+            ))}
+
+            {/* Emplacements libres : la rangée garde son rythme quand la base
+                ne contient que deux ou trois logiciels. */}
+            {Array.from({
+              length: tools.length < 6 ? Math.min(6 - tools.length, 3) : 0,
+            }).map((_, index) => (
+              <li
+                key={`empty-${index}`}
+                className="skill-tool is-empty"
+                aria-hidden="true"
+              />
             ))}
           </ul>
         </div>
