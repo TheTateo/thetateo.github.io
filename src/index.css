@@ -2720,8 +2720,11 @@ button {
 
 .project-preview-visual {
   display: block;
+  /* L'image suit la largeur de la fiche : un rapport fixe évite qu'elle
+     s'aplatisse en bandeau quand la colonne s'élargit. */
   width: calc(100% - 2.2rem);
-  height: 140px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   margin-top: 0.9rem;
   object-fit: cover;
 }
