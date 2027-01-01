@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { supabase } from "../lib/supabase"
+import { getSupabase } from "../lib/supabase"
 /**
  * Protection de l'admin CÔTÉ NAVIGATEUR uniquement.
  *
@@ -27,6 +27,12 @@ import.meta.env.VITE_ADMIN_USER_ID ?? ""
 
 type AuthContextValue = {
   isAuthenticated: boolean;
+  /**
+   * false tant que la session Supabase n'a pas été vérifiée. Les pages
+   * publiques n'attendent pas cet état ; seules les routes d'administration
+   * doivent patienter avant de rediriger.
+   */
+  isReady: boolean;
   /** false si VITE_ADMIN_PASSWORD_HASH n'est pas défini : l'admin reste alors verrouillé. */
   isConfigured: boolean;
   login: (email: string, password: string) => Promise<boolean>;
@@ -41,40 +47,68 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let unsubscribe: (() => void) | undefined;
 
-    // Vérifie s'il existe déjà une session Supabase
-    supabase.auth.getSession().then(({ data, error }) => {
+    void (async () => {
+      let auth;
+      try {
+        ({ auth } = await getSupabase());
+      } catch (error) {
+        console.error("Session Supabase indisponible", error);
+        if (active) setIsReady(true);
+        return;
+      }
+
       if (!active) return;
 
-      const userId = data.session?.user.id;
-      setIsAuthenticated(
-        !error && !!ADMIN_USER_ID && userId === ADMIN_USER_ID
-      );
-      setIsReady(true);
-    });
+      // Vérifie s'il existe déjà une session Supabase
+      auth.getSession().then(({ data, error }) => {
+        if (!active) return;
 
-    // Suit les connexions et déconnexions.
-    const {
-      data: { subscription},
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!active) return;
+        const userId = data.session?.user.id;
+        setIsAuthenticated(
+          !error && !!ADMIN_USER_ID && userId === ADMIN_USER_ID
+        );
+        setIsReady(true);
+      }).catch((error: unknown) => {
+        // Sans ce repli, une erreur inattendue laisserait l'admin sur un écran vide.
+        console.error("Lecture de la session Supabase impossible", error);
+        if (!active) return;
+        setIsAuthenticated(false);
+        setIsReady(true);
+      });
 
-      setIsAuthenticated(
-        !!ADMIN_USER_ID && session?.user.id === ADMIN_USER_ID
-      );
-      setIsReady(true);
-    });
+      // Suit les connexions et déconnexions.
+      const { data } = auth.onAuthStateChange((_event, session) => {
+        if (!active) return;
+
+        setIsAuthenticated(
+          !!ADMIN_USER_ID && session?.user.id === ADMIN_USER_ID
+        );
+        setIsReady(true);
+      });
+
+      unsubscribe = () => data.subscription.unsubscribe();
+    })();
 
     return () => {
       active = false;
-      subscription.unsubscribe();
+      unsubscribe?.();
     };
   }, []);
 
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
     if (!ADMIN_USER_ID) return false;
 
-    const { data, error } = await supabase.auth.signInWithPassword({
+    let auth;
+    try {
+      ({ auth } = await getSupabase());
+    } catch (error) {
+      console.error("Connexion Supabase indisponible", error);
+      return false;
+    }
+
+    const { data, error } = await auth.signInWithPassword({
       email,
       password,
     });
@@ -85,7 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Seul le compte administrateur autorisé peut accéder à l'admin
     if (data.user.id !== ADMIN_USER_ID) {
-      await supabase.auth.signOut();
+      await auth.signOut();
       setIsAuthenticated(false);
       return false;
     }
@@ -97,25 +131,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 );
 
   const logout = useCallback(async (): Promise<void> => {
-    await supabase.auth.signOut();
+    try {
+      const { auth } = await getSupabase();
+      await auth.signOut();
+    } catch (error) {
+      // Réseau indisponible : on purge au moins la session locale, sinon le
+      // jeton resterait dans le navigateur et la session reviendrait au reload.
+      console.error("Déconnexion Supabase impossible", error);
+      try {
+        const { auth } = await getSupabase();
+        await auth.signOut({ scope: "local" });
+      } catch (localError) {
+        console.error("Purge de la session locale impossible", localError);
+      }
+    }
     setIsAuthenticated(false);
   }, []);
 
   const value = useMemo(
     () => ({
       isAuthenticated,
+      isReady,
       isConfigured: !!ADMIN_USER_ID,
       login,
       logout,
     }),
-    [isAuthenticated, login, logout],
+    [isAuthenticated, isReady, login, logout],
   );
 
-  // Evite d'afficher l'interface avant d'avoir vérifié la session
-  if (!isReady) {
-    return null;
-  }
-  
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

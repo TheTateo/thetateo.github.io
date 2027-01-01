@@ -30,6 +30,38 @@
       content="Découvrez les projets, compétences et le parcours de Tateo Boyer, étudiant à Strasbourg."
     />
     <title>Tateo Boyer — Portfolio</title>
+
+    <!-- Le visuel du hero porte le plus grand élément de la page : on le
+         précharge (bonne variante selon la largeur) pour qu'il parte dès la
+         lecture du HTML, sans attendre la feuille de style ni le bundle JS. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-voyageur-960.webp"
+      media="(max-width: 767px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-voyageur-1829.webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-var.woff2"
+      crossorigin
+    />
+
+    <style>
+      /* Fond posé avant tout : évite l'éclair blanc pendant le chargement. */
+      html {
+        background: #080a0d;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

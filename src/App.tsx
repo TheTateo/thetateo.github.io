@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
@@ -8,16 +8,17 @@ import { SkillsProvider } from "./context/SkillsContext";
 import { CertificationsProvider } from "./context/CertificationsContext";
 import { TimelineProvider } from "./context/TimelineContext";
 import { TechnologiesProvider } from "./context/TechnologiesContext";
-import About from "./pages/About";
-import Admin from "./pages/Admin";
-import AdminLogin from "./pages/AdminLogin";
-import Contact from "./pages/Contact";
 import Home from "./pages/Home";
-import LegalNotices from "./pages/LegalNotices";
-import NotFound from "./pages/NotFound";
-import Projects from "./pages/Projects";
-import Skills from "./pages/Skills";
-import Timeline from "./pages/Timeline";
+
+const About = lazy(() => import("./pages/About"));
+const Admin = lazy(() => import("./pages/Admin"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const Contact = lazy(() => import("./pages/Contact"));
+const LegalNotices = lazy(() => import("./pages/LegalNotices"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Skills = lazy(() => import("./pages/Skills"));
+const Timeline = lazy(() => import("./pages/Timeline"));
 
 function ScrollToHash() {
   const { hash, pathname } = useLocation();
@@ -52,19 +53,82 @@ export default function App() {
                     {/* Pages publiques : header + footer communs */}
                     <Route element={<Layout />}>
                       <Route index element={<Home />} />
-                      <Route path="a-propos" element={<About />} />
-                      <Route path="projets" element={<Projects />} />
-                      <Route path="competences" element={<Skills />} />
-                      <Route path="parcours" element={<Timeline />} />
-                      <Route path="contact" element={<Contact />} />
-                      <Route path="mentions-legales" element={<LegalNotices />} />
-                      <Route path="*" element={<NotFound />} />
+                      <Route
+                        path="a-propos"
+                        element={
+                          <Suspense fallback={null}>
+                            <About />
+                          </Suspense>
+                        }
+                      />
+                      <Route
+                        path="projets"
+                        element={
+                          <Suspense fallback={null}>
+                            <Projects />
+                          </Suspense>
+                        }
+                      />
+                      <Route
+                        path="competences"
+                        element={
+                          <Suspense fallback={null}>
+                            <Skills />
+                          </Suspense>
+                        }
+                      />
+                      <Route
+                        path="parcours"
+                        element={
+                          <Suspense fallback={null}>
+                            <Timeline />
+                          </Suspense>
+                        }
+                      />
+                      <Route
+                        path="contact"
+                        element={
+                          <Suspense fallback={null}>
+                            <Contact />
+                          </Suspense>
+                        }
+                      />
+                      <Route
+                        path="mentions-legales"
+                        element={
+                          <Suspense fallback={null}>
+                            <LegalNotices />
+                          </Suspense>
+                        }
+                      />
+                      <Route
+                        path="*"
+                        element={
+                          <Suspense fallback={null}>
+                            <NotFound />
+                          </Suspense>
+                        }
+                      />
                     </Route>
 
                     {/* Administration */}
-                    <Route path="/admin/login" element={<AdminLogin />} />
+                    <Route
+                      path="/admin/login"
+                      element={
+                        <Suspense fallback={null}>
+                          <AdminLogin />
+                        </Suspense>
+                      }
+                    />
                     <Route element={<ProtectedRoute />}>
-                      <Route path="/admin" element={<Admin />} />
+                      <Route
+                        path="/admin"
+                        element={
+                          <Suspense fallback={null}>
+                            <Admin />
+                          </Suspense>
+                        }
+                      />
                     </Route>
                   </Routes>
                 </TechnologiesProvider>

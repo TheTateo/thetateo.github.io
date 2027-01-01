@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext";
 type LocationState = { from?: { pathname?: string } } | null;
 
 export default function AdminLogin() {
-  const { isAuthenticated, isConfigured, login } = useAuth();
+  const { isAuthenticated, isReady, isConfigured, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -15,6 +15,10 @@ export default function AdminLogin() {
   const [loading, setLoading] = useState(false);
 
   const from = (location.state as LocationState)?.from?.pathname ?? "/admin";
+
+  // Session en cours de vérification : on évite d'afficher le formulaire
+  // une fraction de seconde à un administrateur déjà connecté.
+  if (!isReady) return null;
 
   if (isAuthenticated) {
     return <Navigate to="/admin" replace />;

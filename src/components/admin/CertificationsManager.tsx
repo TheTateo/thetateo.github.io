@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useCertifications } from "../../context/CertificationsContext";
 import { formatIndex } from "../../lib/utils";
-import { supabase } from "../../lib/supabase";
+import { getSupabase } from "../../lib/supabase";
 import type { CertificationBadge, CertificationBadgeInput } from "../../types";
 
 const emptyCertification: CertificationBadgeInput = {
@@ -57,12 +57,13 @@ export default function CertificationsManager() {
     const extension = file.name.split(".").pop()?.toLowerCase() || "img";
     const path = `certifications/${crypto.randomUUID()}.${extension}`;
     try {
-      const { data, error: uploadError } = await supabase.storage
+      const { storage } = await getSupabase();
+      const { data, error: uploadError } = await storage
         .from("portfolio-media")
         .upload(path, file, { cacheControl: "31536000", upsert: false });
       if (uploadError) throw uploadError;
 
-      const { data: publicUrl } = supabase.storage
+      const { data: publicUrl } = storage
         .from("portfolio-media")
         .getPublicUrl(data.path);
       setForm((current) => isPdf
