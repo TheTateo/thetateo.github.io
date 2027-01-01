@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import SectionIndex from "../SectionIndex";
 import { Arrow } from "../Icons";
 import { siteConfig } from "../../data/site";
-import photo from "../../assets/photo.png";
+import photo from "../../assets/photo-1408.webp";
+import photoSmall from "../../assets/photo-704.webp";
 
 export default function ProfileSection() {
   return (
@@ -24,7 +25,13 @@ export default function ProfileSection() {
             <div className="portrait-placeholder">
               <img
                 src={photo}
+                srcSet={`${photoSmall} 704w, ${photo} 1408w`}
+                sizes="(min-width: 1024px) 34vw, 92vw"
                 alt={`Portrait de ${siteConfig.firstName}`}
+                width={1408}
+                height={1117}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-black/45" />
