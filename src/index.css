@@ -406,12 +406,20 @@ button {
   animation: section-scan 1250ms cubic-bezier(0.2, 0.75, 0.2, 1) 100ms both;
 }
 
-[data-scroll-reveal].scroll-revealed /* Le bandeau droit n'a pas la place sur un écran étroit : on le retire sous
-   640 px plutôt que de tronquer le libellé de l'index. */
+/* Titre de section : même corps partout, y compris avant la révélation.
+   Il ne doit pas dépendre de `.scroll-revealed` : sinon le titre passe de
+   16 px à 41 px en arrivant dessus, la section gagne une ligne et tout ce qui
+   suit sursaute (c'était la première source de CLS du site). */
 .section-title {
   font: 600 clamp(2.6rem, 5.2vw, 4rem) / 0.98 "Inter", sans-serif;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+}
+
+/* Hauteur réservée pendant le chargement d'une page à la demande : le pied de
+   page ne doit pas entrer dans le champ avant l'arrivée du contenu. */
+.route-fallback {
+  min-height: 100vh;
 }
 
 /* --- Hero ---------------------------------------------------------------- */

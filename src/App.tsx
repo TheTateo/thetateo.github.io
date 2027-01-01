@@ -20,6 +20,16 @@ const Projects = lazy(() => import("./pages/Projects"));
 const Skills = lazy(() => import("./pages/Skills"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 
+/**
+ * Attente d'une page chargée à la demande : on réserve une hauteur d'écran
+ * pour que le pied de page reste sous la ligne de flottaison. Sans cela, le
+ * pied de page remonte dans le champ au moment où l'on clique, puis redescend
+ * quand la page arrive : un saut de mise en page très visible sur réseau lent.
+ */
+function RouteFallback() {
+  return <div className="route-fallback" aria-busy="true" />;
+}
+
 function ScrollToHash() {
   const { hash, pathname } = useLocation();
 
@@ -56,7 +66,7 @@ export default function App() {
                       <Route
                         path="a-propos"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <About />
                           </Suspense>
                         }
@@ -64,7 +74,7 @@ export default function App() {
                       <Route
                         path="projets"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <Projects />
                           </Suspense>
                         }
@@ -72,7 +82,7 @@ export default function App() {
                       <Route
                         path="competences"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <Skills />
                           </Suspense>
                         }
@@ -80,7 +90,7 @@ export default function App() {
                       <Route
                         path="parcours"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <Timeline />
                           </Suspense>
                         }
@@ -88,7 +98,7 @@ export default function App() {
                       <Route
                         path="contact"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <Contact />
                           </Suspense>
                         }
@@ -96,7 +106,7 @@ export default function App() {
                       <Route
                         path="mentions-legales"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <LegalNotices />
                           </Suspense>
                         }
@@ -104,7 +114,7 @@ export default function App() {
                       <Route
                         path="*"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <NotFound />
                           </Suspense>
                         }
@@ -115,7 +125,7 @@ export default function App() {
                     <Route
                       path="/admin/login"
                       element={
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<RouteFallback />}>
                           <AdminLogin />
                         </Suspense>
                       }
@@ -124,7 +134,7 @@ export default function App() {
                       <Route
                         path="/admin"
                         element={
-                          <Suspense fallback={null}>
+                          <Suspense fallback={<RouteFallback />}>
                             <Admin />
                           </Suspense>
                         }
